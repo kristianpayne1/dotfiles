@@ -22,19 +22,19 @@ gitleaks = "8.30.1"
 
 # Node for the npm-based language servers below. install.sh only puts `node` itself on your PATH
 # with --full when you let mise own it; otherwise it stays private to these tools.
-node = "24.22.2"
+node = "26.13.1"
 
 # language servers, formatters and linters for Neovim (instead of Mason)
 lua-language-server = "3.19.2"
 marksman = "2026-02-08"
-rust-analyzer = "2026-11-09"
-ruff = "0.17.4"
+rust-analyzer = "2026-11-16"
+ruff = "0.17.5"
 taplo = "0.10.0"
 shfmt = "3.14.1"
 stylua = "2.6.0"
 "github:vadimcn/codelldb" = "1.12.3"
-"npm:prettier" = "3.9.10"
-"npm:markdownlint-cli2" = "0.24.0"
+"npm:prettier" = "3.10.1"
+"npm:markdownlint-cli2" = "0.24.1"
 "npm:markdown-toc" = "1.2.0"
 "npm:@vtsls/language-server" = "0.3.0"
 "npm:yaml-language-server" = "2.0.0"
