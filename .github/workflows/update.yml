@@ -1,5 +1,6 @@
-# Weekly: bump every pinned version to the newest release at least two weeks old (Node to the
-# newest LTS), refresh the lockfiles and Neovim plugins, and open a pull request that CI then tests.
+# Weekly: bump every pinned version to the newest release at least two weeks old (Node within its
+# major, Python within its minor), refresh the lockfiles and Neovim plugins, and open a pull
+# request that CI then tests.
 name: Update pins
 
 on:
@@ -35,13 +36,15 @@ jobs:
           cp mise-global/config.toml "$RUNNER_TEMP/global.toml"
           cp mise-global/config.full.toml "$RUNNER_TEMP/global-full.toml"
           cp mise-fallback/mise.toml "$RUNNER_TEMP/fallback.toml"
-          # Node follows LTS and Python stays on its minor line; everything else takes the newest
+          # Node stays on its major line (25+ needs libatomic, missing on bare no-sudo boxes) and
+          # Python on its minor line; everything else takes the newest
+          node_major="$(sed -n 's/^node = "\([0-9]*\)\..*/\1/p' mise-global/config.toml)"
           python_minor="$(sed -n 's/^python = "\([0-9]*\.[0-9]*\).*/\1/p' mise-global/config.full.toml)"
           mise upgrade --global --bump --minimum-release-age "$MIN_AGE" --exclude node --exclude python
-          MISE_PIN=true mise upgrade --global --bump --minimum-release-age "$MIN_AGE" node@lts "python@$python_minor"
+          MISE_PIN=true mise upgrade --global --bump --minimum-release-age "$MIN_AGE" "node@$node_major" "python@$python_minor"
           mise trust --quiet mise-fallback/mise.toml
           # name the fallback's own tools: the global config applies there too, and a bare upgrade
-          # would take Node and Python past the LTS and minor-line limits above
+          # would take Node and Python past the major and minor-line limits above
           fallback_tools="$(sed -n '/^\[tools\]/,/^\[/s/^\([A-Za-z0-9_:-]*\) *=.*/\1/p' mise-fallback/mise.toml)"
           # shellcheck disable=SC2086
           mise upgrade --cd mise-fallback --bump --minimum-release-age "$MIN_AGE" $fallback_tools
