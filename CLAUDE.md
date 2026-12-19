@@ -85,7 +85,10 @@ covered by CI. Don't test on the user's machine: `~/.config/nvim` is a live syml
   full width, hence `$(( ({{columnWidth}} + 6) * 2 ))`, which works because lazygit runs pagers
   via `sh -c`.
 - `mise upgrade --bump` keeps version precision but takes Node to the newest release overall;
-  `update.yml` bumps Node separately via `node@lts` with `MISE_PIN=true`.
+  `update.yml` bumps Node separately within its major (`node@24`) with `MISE_PIN=true`.
+- Node 25+ Linux binaries link `libatomic.so.1` (for `__atomic_compare_exchange`). gcc pulls it
+  in, but a bare box with no compiler and no sudo (the `--no-sudo` CI test) lacks it, so Node is
+  held on 24 LTS (supported to April 2028); moving to 26 needs a plan for that case first.
 - The 14-day minimum release age can pick a release *older* than one already pinned (a pin newer
   than two weeks); `scripts/keep-newer.sh` and a check in `update-pins.sh` stop updates going
   backwards.
